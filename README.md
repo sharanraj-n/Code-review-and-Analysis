@@ -22,7 +22,7 @@ This is a Flask-based web app for interactive Python code review, combining:
 
 ### 1. Clone the Repository
 
-git clone [<repo>(https://github.com/sharanraj-n/Code-review-and-Analysis)
+git clone https://github.com/sharanraj-n/Code-review-and-Analysis/
 cd code_review_assistant
 
 ### 2. Create a Virtual Environment
