@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Upload Python File</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    /* Custom loader modal content centering */
+    .modal-loader-centered {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .loader-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 250px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <h1 class="mb-4 text-center">Upload a Python (.py) File for Code Review</h1>
+        <form method="post" enctype="multipart/form-data" class="p-4 border rounded shadow">
+          <div class="mb-3">
+            <label for="fileUpload" class="form-label">Choose Python .py File</label>
+            <input class="form-control" type="file" id="fileUpload" name="file" accept=".py" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Upload & Review</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loader Modal Overlay -->
+  <div class="modal fade" id="loadingModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered modal-loader-centered">
+      <div class="loader-content">
+        <div class="spinner-border text-primary" style="width: 4rem; height: 4rem;" role="status">
+          <span class="visually-hidden">Processing...</span>
+        </div>
+        <div class="mt-4 fw-bold text-primary fs-5 text-center">Processing, please wait...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Show loader on form submit
+    document.addEventListener("DOMContentLoaded", function() {
+      const form = document.querySelector("form");
+      if (form) {
+        form.addEventListener("submit", function() {
+          let loader = new bootstrap.Modal(document.getElementById('loadingModal'));
+          loader.show();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

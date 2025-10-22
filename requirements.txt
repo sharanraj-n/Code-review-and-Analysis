@@ -1,0 +1,9 @@
+flask
+requests
+pylint
+bandit
+langchain 
+langchain-perplexity 
+langsmith 
+python-dotenv 
+langchain.community 
